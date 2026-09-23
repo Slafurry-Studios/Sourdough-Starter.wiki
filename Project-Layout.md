@@ -8,7 +8,7 @@ Assets/_Game/
 ├── 01_Objects/          # Prefabs/ + Data/ (ScriptableObjects)
 ├── 02_Art/              # Sprite/ — populated by Drive retrieve bot
 ├── 03_Audio/            # GameAudioMixer.mixer + Music/, SFX/ (Drive clips)
-├── 04_Scenes/           # TemplateScene.unity (only scene in Build Settings)
+├── 04_Scenes/           # Boot.unity (only scene in Build Settings)
 └── 05_Settings/         # URP quality tiers, Input System actions
 
 Assets/Editor/           # BuildScript.cs (CI -executeMethod) + GameAssetCreator
@@ -53,7 +53,7 @@ Namespaces mirror folders: `Slafurry.Systems.*`, `Slafurry.Core.*`, `Slafurry.Ut
 ```
 01_Objects/
 ├── Prefabs/
-│   ├── System/          # AudioSystem.prefab, Camera.prefab
+│   ├── System/          # Camera.prefab (systems now live in Boot scene)
 │   ├── Enemies/         # (domain examples)
 │   └── Weapons/
 └── Data/
@@ -81,11 +81,13 @@ Input action map **`Gameplay`** (no control schemes): `Move` (WASD composite), `
 
 ## Scenes
 
-Only **`TemplateScene.unity`** exists and is the only entry in `EditorBuildSettings`. Hierarchy roots:
+Only **`Boot.unity`** exists and is the only entry in `EditorBuildSettings`. Hierarchy roots:
 
 - `====== CAMERA ======` → instance of `Camera.prefab` (Cinemachine brain + vcam)
-- `====== SYSTEM ======` → instance of `AudioSystem.prefab` (boot-critical)
 - `====== SETUP ======` → EventSystem + Directional Light
+- `====== LOADING ======` → `LoadingSystem` (own root, boot-critical)
+- `====== AUDIO ======` → `AudioSystem` + MusicPlayer/SFXPlayer children
+- `====== SYSTEM ======` → SceneLoader, SaveSystem, InputHub, PauseSystem, LocalizationSystem
 
 Do not assume other scenes are loadable until they're added to Build Settings.
 

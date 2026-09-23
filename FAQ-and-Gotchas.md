@@ -5,10 +5,10 @@ Sharp edges discovered while surveying the codebase against the docs (Sep 2026).
 ## Boot & systems
 
 ### Why does my Singleton NRE on `LoadingSystem.Instance`?
-`Singleton.Awake` registers immediately. `LoadingSystem` must already be initialized — it must be the **first script after Transform** on `AudioSystem.prefab` (GUID `2ba4b0833086a19a0b6ff4653a00344a`). Don't reorder/remove it. Details: [Boot & Lifecycle](Boot-and-Lifecycle).
+`Singleton.Awake` registers immediately. `LoadingSystem` must already be initialized — it sits on its own **`====== LOADING ======`** root in `Boot.unity` (script GUID `2ba4b0833086a19a0b6ff4653a00344a`). Don't remove it. Details: [Boot & Lifecycle](Boot-and-Lifecycle).
 
 ### I added a `GameSystem` — nothing runs.
-Systems don't auto-exist. Add the component to **`AudioSystem.prefab`** (or another boot object). `VFXSystem` is the cautionary tale: it exists in code, is on **neither** the prefab nor `TemplateScene`, so **`VFX.Play` null-refs** until you place an instance.
+Systems don't auto-exist. Add the component to a root in **`Boot.unity`** (e.g. `====== SYSTEM ======` or its own root). `VFXSystem` is the cautionary tale: it exists in code but is in **no scene** (not even `Boot.unity`), so **`VFX.Play` null-refs** until you place an instance.
 
 ### Can I subclass `Manager`?
 Not until **`GameManager` exists**. The abstract `RegisterToGameManager`/`UnregisterFromGameManager` hooks reference it; no `GameManager` class is in the repo. Workaround used by `ObjectiveManager`: extend `Singleton<T>` instead (works today, skips the Manager contract).

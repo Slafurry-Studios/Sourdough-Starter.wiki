@@ -23,7 +23,7 @@ git config core.hooksPath .githooks   # LFS hooks + pre-push Unity compile check
 Open the project in **Unity Hub**, let it import, then open:
 
 ```
-Assets/_Game/04_Scenes/TemplateScene.unity
+Assets/_Game/04_Scenes/Boot.unity
 ```
 
 That is the **only** scene in Build Settings.
@@ -58,7 +58,7 @@ state/                   # sprite_manifest.json, audio_manifest.json
 ## First-day checklist
 
 1. Enable hooks: `git config core.hooksPath .githooks`
-2. Open `TemplateScene` and press Play — systems boot via `LoadingSystem`.
+2. Open `Boot` and press Play — systems boot via `LoadingSystem`.
 3. Skim [Architecture](Architecture) before adding scripts.
 4. Change C#? Run `./scripts/check-compile.sh` before pushing.
 5. Touching Drive tooling (`core/state.py`, `track.py`, `retrieve.py`)? Run `python3 scripts/test_state.py`.

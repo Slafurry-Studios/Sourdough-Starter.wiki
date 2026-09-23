@@ -5,12 +5,15 @@ Mixer hub, music playback, and pooled SFX — all reached through the static **`
 ## Architecture
 
 ```
-AudioSystem.prefab
-├── AudioSystem (GameSystem)     ← volumes, events, PlayerPrefs
-├── LoadingSystem                ← must stay first component
-├── SceneLoader / SaveSystem / InputHub / PauseSystem / LocalizationSystem
-├── MusicPlayer                  ← scene→track mapping, fades
-└── SFXPlayer                    ← per-category AudioSource pools
+Boot.unity (only scene)
+├── ====== LOADING ======         ← LoadingSystem (own GameObject)
+├── ====== AUDIO ======
+│   ├── AudioSystem (GameSystem)  ← volumes, events, PlayerPrefs
+│   ├── MusicPlayer               ← scene→track mapping, fades
+│   └── SFXPlayer                 ← per-category AudioSource pools
+├── ====== SYSTEM ======          ← SceneLoader, SaveSystem, InputHub, PauseSystem, LocalizationSystem
+├── ====== SETUP ======           ← EventSystem, Directional Light
+└── ====== CAMERA ======          ← Camera.prefab instance (Cinemachine)
 ```
 
 - **`AudioSystem` holds zero UI references.** Volume UI subscribes to events.

@@ -90,7 +90,7 @@ Full guide: [Audio](Audio).
 
 - Pooled VFX: `Initialize()` builds `Dictionary<string, GenericPool<VFXCleaner>>` from `VFXEntry` list (`key`, prefab, `defaultCapacity=5`, `maxSize=30`)
 - `VFX.Play(key, position, rotation?)` returns the pooled cleaner or `null` + warning
-- ⚠ Not on `AudioSystem.prefab` and not in `TemplateScene` — **no runtime instance by default** ([gotchas](FAQ-and-Gotchas))
+- ⚠ Not in `Boot.unity` — **no runtime instance by default** ([gotchas](FAQ-and-Gotchas))
 
 ---
 

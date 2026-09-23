@@ -30,23 +30,19 @@ Late registrations (after boot snapshot)
 - Its own `Initialize()` / `PostInitialize()` are no-ops.
 - Internal comment still says "LoadingManager" — stale rename, harmless.
 
-### ⚠ Prefab placement rule
+### ⚠ Boot placement rule
 
-`LoadingSystem` must be the **first script component after Transform** on the boot GameObject — today that's the root of **`AudioSystem.prefab`** (script GUID `2ba4b0833086a19a0b6ff4653a00344a`).
+`LoadingSystem` must have `Instance` ready before any other Singleton's `Awake()` registers. In the **only** scene (`Boot.unity`) it sits on its own **`====== LOADING ======`** root GameObject (script GUID `2ba4b0833086a19a0b6ff4653a00344a`). Do not remove it — and if a singleton ever NREs on `LoadingSystem.Instance`, check that its `Awake` isn't running before `LoadingSystem` (bump `LoadingSystem` earlier in Script Execution Order if needed).
 
-Why: Unity may call other components' `Awake()` before `LoadingSystem.Awake()` assigns `Instance`. Any `Singleton` that registers in `Awake` NREs if `LoadingSystem.Instance` is still null. **Do not remove or reorder that component.**
+Scene layout (`Assets/_Game/04_Scenes/Boot.unity`):
 
-Current component order on `AudioSystem.prefab` root:
-
-1. **LoadingSystem** ← keep first
-2. AudioSystem
-3. SceneLoader
-4. SaveSystem
-5. InputHub
-6. PauseSystem
-7. LocalizationSystem
-
-Children: `MusicPlayer`, `SFXPlayer`.
+```
+====== CAMERA ======   ← Camera.prefab instance (Cinemachine)
+====== SETUP ======    ← EventSystem, Directional Light
+====== LOADING ======  ← LoadingSystem
+====== AUDIO ======    ← AudioSystem (+ MusicPlayer, SFXPlayer children)
+====== SYSTEM ======   ← SceneLoader, SaveSystem, InputHub, PauseSystem, LocalizationSystem
+```
 
 ## Lifecycle rules (enforced by convention)
 
@@ -111,7 +107,7 @@ Flow: wait one frame → `Initialize()` + `PostInitialize()` each waited system 
 2. Put it in `Systems/` (or `Game/` if scene-bound gameplay).
 3. Internal work → `Initialize()`; other objects → `PostInitialize()`.
 4. Pick a non-colliding `Priority` if boot order matters.
-5. Add the component to **`AudioSystem.prefab`** (after `LoadingSystem`) so it exists at boot.
+5. Add the component to the **`====== SYSTEM ======`** root (or its own root) in **`Boot.unity`** so it exists at boot.
 6. Prefer a static facade over `.Instance` chains — see [Systems & Facades](Systems-and-Facades).
 7. Run `./scripts/check-compile.sh`.
 

@@ -87,7 +87,7 @@ ObjectiveManager.Instance.IsCompleted("FindKey");
 | `RemoveObjective`, `ResetObjective`, `ResetSceneObjectives(scene)`, `ClearObjectives` | session control |
 | `Objectives`, `OnObjectivesChanged`, `HasObjective`, `GetObjective` | read model for UI |
 
-Not currently referenced by `TemplateScene` — pure API until you place it.
+Not currently referenced by `Boot.unity` — pure API until you place it.
 
 ### `Objective` (runtime, `[Serializable]`)
 
